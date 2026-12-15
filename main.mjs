@@ -1,3 +1,6 @@
+// Pairs-scatter flattener: one recursive walk per row records
+// [columnIndex, csvCell] pairs; columns are then sorted once and each
+// row's pairs are scattered into a sparse cell array for joining.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
@@ -43,7 +46,8 @@ function walk(obj, prefix, row) {
   }
 }
 
-for (let i = 0; i < data.length; i++) {
+const nRows = data.length;
+for (let i = 0; i < nRows; i++) {
   const row = [];
   walk(data[i], "", row);
   rows[i] = row;
